@@ -15,18 +15,21 @@ var pcModel;
 // Load a glTF resource
 loader.load(
 	// resource URL
-	'assets/models/pc/ibm_3178.glb',
+	'assets/models/pc/gm_3178.glb',
 	// called when the resource is loaded
 	function ( gltf ) {
 		pcModel = gltf.scene;
 		scene.add( pcModel );
 
-		pcModel.scale.x = 7;
-		pcModel.scale.y = 7;
-		pcModel.scale.z = 7;
-		pcModel.position.x = 30;
-		pcModel.position.z = 3;
-		pcModel.rotation.y = -0.7;
+		pcModel.scale.x = .5;
+		pcModel.scale.y = .5;
+		pcModel.scale.z = .5;
+		pcModel.rotation.y = 0.7;
+		// pcModel.position.x = -30;
+		// pcModel.position.z = 3;
+		// pcModel.position.set(0, 0, 0);  // Center at origin (in front of camera)
+		// pcModel.rotation.y = 0;  // Face the camera directly
+		// pcModel.scale.set(1, 1, 1);
 	},
 	// called while loading is progressing
 	function ( xhr ) {
@@ -99,8 +102,9 @@ camera.position.z = 10;
 camera.lookAt(scene.position);
 
 function animate() {
-    // cube.rotation.x += 0.01;
-    // cube.rotation.y += 0.01;
+    camera.position.x += 0.01;
+    camera.position.y += 0.01;
+    camera.position.z += 0.01;
     renderer.render( scene, camera );
 }
 
