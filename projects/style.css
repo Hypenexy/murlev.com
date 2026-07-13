@@ -17,6 +17,7 @@
 :root{
     --gradientLight: #1076d2;
     --gradientDark: #093053;
+    --gradient: linear-gradient(290deg, #093053, #1076d2);
 }
 
 .mdblock {
@@ -57,7 +58,35 @@
     }
 }
 
-
+header{
+    height: 48px;
+    background-color: #a9c3e0;
+    /* background: linear-gradient(290deg, #408dd1, #81c4ff); */
+}
+header .mdblock{
+    height: 100%;
+}
+header .links{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 100%;
+}
+header a{
+    text-decoration: initial;
+    color: #000;
+}
+header a:nth-child(2){
+    justify-content: right;
+}
+header a:nth-child(3){
+    justify-self: right;
+}
+header .links .right{
+    display: flex;
+    gap: 24px;
+}
 
 
 body{
@@ -66,10 +95,68 @@ body{
 }
 
 .home{
-    background: linear-gradient(290deg, #093053, #1076d2);
+    padding: 64px 0;
+    /* background: linear-gradient(290deg, #093053, #1076d2); */
 }
 .home h1{
-    background: linear-gradient(90deg, #093053, #1076d2);
+    /* display: inline-block; */
+    background: var(--gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.home h2 {
+    position: relative;
+    color: #fff;
+}
+
+.home h2::after {
+    content: "Georgi Murlev";
+    position: absolute;
+    z-index: -1;
+    left: 2px;
+    top: 1px;
+    
+    background: var(--gradient);
+    background-attachment: fixed; 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.summaryParent{
+    padding: 24px 0;
+    /* background: var(--gradient); */
+}
+
+.summary{
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary div{
+    position: relative;
+    width: 64px;
+    height: 64px;
+    /* border: 2px solid #bbb; */
+}
+
+
+.summary div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border: 3px solid transparent; 
+
+    background: var(--gradient);
+    background-attachment: fixed; 
+    
+    mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
 }
